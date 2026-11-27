@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbung Keluarga — Anggaran Rumah Tangga Keluarga Wijaya</title>
+<meta name="description" content="Lumbung Keluarga: situs anggaran rumah tangga dengan sistem amplop, pelacak pemasukan dan pengeluaran, perencana 50/30/20, kalkulator tabungan, dan Tantangan 30 Hari Hemat. Semua data contoh keluarga Indonesia, semua tombol berfungsi, tanpa internet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/dashboard"><span class="brand-mark" aria-hidden="true">◈</span><span><strong>Lumbung Keluarga</strong><small>Anggaran rumah tangga, tanpa ribet</small></span></a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="#/dashboard" data-nav="dashboard">Beranda</a>
+      <a href="#/tracker" data-nav="tracker">Catatan Kas</a>
+      <a href="#/planner" data-nav="planner">Perencana</a>
+      <a href="#/goals" data-nav="goals">Target &amp; Amplop</a>
+      <a href="#/tips" data-nav="tips">Tips &amp; Tagihan</a>
+    </nav>
+    <p class="household-chip">Keluarga Wijaya · Jakarta · Nov 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ DASHBOARD ============ -->
+  <section id="page-dashboard" class="page" aria-label="Beranda">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Contoh rumah tangga · November 2026</p>
+        <h1>Uang keluarga, terlihat semua.<br><span>Tidak ada yang bocor diam-diam.</span></h1>
+        <p class="lede">Lumbung Keluarga memakai <strong>sistem amplop</strong>: setiap rupiah punya amplopnya sendiri sebelum bulan berjalan. Di bawah ini angka nyata keluarga Wijaya — pemasukan Rp12.500.000, pengeluaran tercatat satu per satu, dan sisa bulan ini sudah dialokasikan ke tabungan.</p>
+        <p class="hero-cta"><a class="btn btn-primary" href="#/tracker">+ Catat pengeluaran</a> <a class="btn" href="#/planner">Rencana 50/30/20 →</a></p>
+      </div>
+      <div class="hero-card" id="hero-challenge">
+        <p class="card-label">Tantangan 30 Hari Hemat</p>
+        <p class="big-day"><strong id="challenge-day">Hari ke-12</strong><span> dari 30</span></p>
+        <div class="progress"><div class="progress-fill" id="challenge-bar" style="width:40%"></div></div>
+        <p class="muted" id="challenge-note">12 dari 30 misi harian selesai · hemat kumulatif Rp486.000</p>
+        <a class="btn btn-small" href="#/goals">Lihat misi hari ini →</a>
+      </div>
+    </div>
+
+    <div class="cards-4" id="summary-cards" aria-label="Ringkasan bulan ini"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>Ke mana uang pergi?</h2>
+        <p class="muted">Pengeluaran November 2026 per kategori. Klik legenda untuk menyorot kategori.</p>
+        <canvas id="donut" width="520" height="300" role="img" aria-label="Diagram lingkaran pengeluaran per kategori"></canvas>
+        <ul class="legend" id="donut-legend"></ul>
+      </article>
+      <article class="card">
+        <h2>Amplop bulan ini</h2>
+        <p class="muted">Setiap amplop punya batas. Bar penuh = amplop habis. Sisa amplop kembali ke tabungan di akhir bulan.</p>
+        <div id="envelope-list"></div>
+        <p><a href="#/goals">Kelola semua amplop →</a></p>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>Pengeluaran 4 minggu terakhir</h2>
+        <p class="muted">Minggu ke-1 paling besar: cicilan motor dan belanja bulanan jatuh di minggu yang sama.</p>
+        <canvas id="weekbars" width="520" height="260" role="img" aria-label="Diagram batang pengeluaran mingguan"></canvas>
+        <p class="muted small" id="week-note"></p>
+      </article>
+      <article class="card">
+        <h2>Tagihan yang segera jatuh tempo</h2>
+        <div id="due-soon"></div>
+        <p><a href="#/tips">Semua tagihan &amp; kalender →</a></p>
+      </article>
+    </div>
+
+    <article class="card callout">
+      <h2>Aturan main keluarga Wijaya</h2>
+      <ol class="rules">
+        <li><strong>Gajian masuk, amplop dulu.</strong> Begitu gaji Rp10.500.000 masuk tanggal 1, amplop tabungan Rp2.500.000 langsung dipindah — bukan sisa.</li>
+        <li><strong>Amplop habis = berhenti.</strong> Kalau amplop hiburan habis di tanggal 20, tidak ada nonton tambahan bulan itu.</li>
+        <li><strong>Catat di hari yang sama.</strong> Struk difoto dan dicatat malam harinya; yang tidak tercatat dihitung bocor.</li>
+        <li><strong>Sisa amplop = hadiah.</strong> Sisa amplop dapur dan transport bulan lalu Rp412.000 masuk ke dana liburan.</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ============ TRACKER ============ -->
+  <section id="page-tracker" class="page" aria-label="Catatan kas" hidden>
+    <h1>Catatan Kas — November 2026</h1>
+    <p class="lede">Semua pemasukan dan pengeluaran keluarga Wijaya, tercatat satu per satu. Tambah, ubah, atau hapus — angka di Beranda ikut berubah seketika.</p>
+    <div class="cards-4" id="tracker-summary"></div>
+    <div class="grid-form">
+      <article class="card">
+        <h2 id="form-title">Tambah transaksi baru</h2>
+        <form id="tx-form">
+          <label>Tanggal <input type="date" id="tx-date" value="2026-11-27" min="2026-11-01" max="2026-11-30" required></label>
+          <label>Keterangan <input type="text" id="tx-note" placeholder="cth. Belanja sayur di pasar" maxlength="60" required></label>
+          <label>Jenis
+            <select id="tx-kind"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option></select>
+          </label>
+          <label>Kategori
+            <select id="tx-cat"></select>
+          </label>
+          <label>Jumlah (Rp) <input type="number" id="tx-amount" min="1000" step="500" placeholder="150000" required></label>
+          <p class="form-actions"><button class="btn btn-primary" type="submit" id="tx-submit">Simpan transaksi</button>
+          <button class="btn" type="button" id="tx-cancel" hidden>Batal edit</button></p>
+          <p class="muted small" id="tx-msg" role="status"></p>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Filter &amp; unduh</h2>
+        <label>Cari keterangan <input type="search" id="tx-search" placeholder="cth. dapur, listrik…"></label>
+        <label>Tampilkan
+          <select id="tx-filter"><option value="all">Semua transaksi</option><option value="in">Pemasukan saja</option><option value="out">Pengeluaran saja</option></select>
+        </label>
+        <label>Urutkan
+          <select id="tx-sort"><option value="date-desc">Tanggal terbaru dulu</option><option value="date-asc">Tanggal terlama dulu</option><option value="amount-desc">Jumlah terbesar dulu</option><option value="amount-asc">Jumlah terkecil dulu</option></select>
+        </label>
+        <p class="form-actions"><button class="btn" type="button" id="tx-export">Unduh CSV bulan ini</button>
+        <button class="btn" type="button" id="tx-reset">Kembalikan data contoh</button></p>
+        <p class="muted small">CSV berisi semua transaksi yang tampil di tabel. “Kembalikan data contoh” mengembalikan 24 transaksi awal keluarga Wijaya.</p>
+      </article>
+    </div>
+    <article class="card">
+      <h2>Daftar transaksi <span class="muted" id="tx-count"></span></h2>
+      <div class="table-wrap">
+        <table id="tx-table">
+          <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th class="num">Jumlah</th><th>Aksi</th></tr></thead>
+          <tbody id="tx-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="tx-empty" hidden>Belum ada transaksi yang cocok dengan filter. Ubah pencarian atau tambah transaksi baru.</p>
+    </article>
+  </section>
+
+  <!-- ============ PLANNER ============ -->
+  <section id="page-planner" class="page" aria-label="Perencana anggaran" hidden>
+    <h1>Perencana Anggaran 50/30/20</h1>
+    <p class="lede">Aturan 50/30/20: 50% pemasukan untuk kebutuhan, 30% untuk keinginan, 20% untuk tabungan dan pelunasan utang. Geser penghasilanmu, lihat jatah tiap amplop — lalu bandingkan dengan pengeluaran nyata keluarga Wijaya bulan ini.</p>
+    <div class="grid-2">
+      <article class="card">
+        <h2>Hitung jatahmu</h2>
+        <label>Penghasilan bulanan (Rp)
+          <input type="range" id="pl-income" min="3000000" max="30000000" step="250000" value="12500000">
+          <output id="pl-income-out" for="pl-income">Rp12.500.000</output>
+        </label>
+        <label>Tabungan yang sudah berjalan / bulan (Rp)
+          <input type="number" id="pl-saving-now" min="0" step="100000" value="2500000">
+        </label>
+        <div class="split-bars" id="pl-split"></div>
+        <p class="muted small">Jatah dihitung dari penghasilan yang kamu isi. Keluarga Wijaya memakai Rp12.500.000 sebagai contoh.</p>
+      </article>
+      <article class="card">
+        <h2>Rencana vs nyata — November 2026</h2>
+        <p class="muted" id="pl-compare-note">Perbandingan dihitung langsung dari catatan kas keluarga Wijaya bulan ini.</p>
+        <div id="pl-compare"></div>
+        <p class="verdict" id="pl-verdict"></p>
+      </article>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h2>Kalkulator target tabungan</h2>
+        <p class="muted">Punya target? Masukkan nominalnya dan lihat berapa yang harus disisihkan tiap bulan — atau berapa lama sampai tercapai.</p>
+        <label>Target tabungan (Rp) <input type="number" id="sv-target" min="100000" step="100000" value="6000000"></label>
+        <label>Sudah terkumpul (Rp) <input type="number" id="sv-have" min="0" step="100000" value="2400000"></label>
+        <label>Menabung per bulan (Rp) <input type="number" id="sv-monthly" min="10000" step="50000" value="600000"></label>
+        <p class="form-actions"><button class="btn btn-primary" type="button" id="sv-calc">Hitung</button></p>
+        <div class="result" id="sv-result" role="status">Isi angka di atas lalu tekan Hitung.</div>
+        <p class="muted small">Contoh terisi: dana darurat Rp6.000.000, sudah ada Rp2.400.000, menabung Rp600.000/bulan → tercapai dalam 6 bulan, sekitar Mei 2027.</p>
+      </article>
+      <article class="card">
+        <h2>Kalkulator “berapa lama?” — cicilan vs tunai</h2>
+        <p class="muted">Beli barang Rp4.200.000: bandingkan menabung dulu dengan mencicil 12× Rp402.500 (total Rp4.830.000, bunga Rp630.000).</p>
+        <label>Harga barang (Rp) <input type="number" id="cc-price" min="100000" step="100000" value="4200000"></label>
+        <label>Sanggup menabung / bulan (Rp) <input type="number" id="cc-save" min="50000" step="50000" value="700000"></label>
+        <p class="form-actions"><button class="btn btn-primary" type="button" id="cc-calc">Bandingkan</button></p>
+        <div class="result" id="cc-result" role="status">Isi angka di atas lalu tekan Bandingkan.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ GOALS ============ -->
+  <section id="page-goals" class="page" aria-label="Target dan amplop" hidden>
+    <h1>Target &amp; Amplop</h1>
+    <p class="lede">Amplop mengatur bulan ini; target mengatur tahun ini. Setiap amplop dan target di bawah ini bisa kamu isi dananya — tekan tombolnya dan lihat progresnya bergerak.</p>
+    <h2>Amplop bulan November 2026</h2>
+    <div class="envelope-grid" id="envelope-grid"></div>
+    <h2>Target tabungan keluarga</h2>
+    <div class="goal-grid" id="goal-grid"></div>
+    <article class="card">
+      <h2>Tantangan 30 Hari Hemat — misi harian</h2>
+      <p class="muted">Satu misi kecil setiap hari. Centang yang sudah selesai; progres tersimpan di peramban ini. Hari ini: <strong>Hari ke-13 — rencanakan menu seminggu ke depan</strong> (menghindari belanja impulsif).</p>
+      <ol class="challenge-list" id="challenge-list"></ol>
+      <p class="muted small">Misi hari 1–12 sudah dicentang sebagai contoh perjalanan keluarga Wijaya; lanjutkan dari hari ke-13 dan seterusnya.</p>
+    </article>
+  </section>
+
+  <!-- ============ TIPS ============ -->
+  <section id="page-tips" class="page" aria-label="Tips dan tagihan" hidden>
+    <h1>Tips &amp; Tagihan</h1>
+    <p class="lede">Kebiasaan kecil yang terbukti menghemat keluarga Wijaya Rp486.000 dalam 12 hari pertama Tantangan 30 Hari Hemat — plus semua tagihan bulan ini dalam satu kalender.</p>
+    <div class="grid-2">
+      <article class="card">
+        <h2>Kalender tagihan November 2026</h2>
+        <p class="muted">Centang tagihan yang sudah dibayar. Total tagihan tetap bulan ini: Rp3.554.000.</p>
+        <ul class="bill-list" id="bill-list"></ul>
+      </article>
+      <article class="card">
+        <h2>Tujuh kebiasaan hemat keluarga Wijaya</h2>
+        <ol class="tips-list">
+          <li><strong>Belanja dapur 2× seminggu, pakai daftar.</strong> Belanja tanpa daftar bulan Oktober membengkak Rp312.000 untuk jajan impulsif.</li>
+          <li><strong>Masak bekal Senin–Jumat.</strong> Satu bekal menghemat ±Rp35.000 dibanding makan siang beli di luar.</li>
+          <li><strong>Listrik: AC 26°C, cabut charger.</strong> Tagihan listrik turun dari Rp512.000 (Sep) ke Rp420.000 (Nov).</li>
+          <li><strong>Satu langganan hiburan saja.</strong> Dua layanan streaming dipangkas jadi satu: hemat Rp149.000/bulan.</li>
+          <li><strong>Transport: bensin mingguan, bukan harian.</strong> Isi Rp200.000 tiap Minggu; ojek online hanya untuk darurat.</li>
+          <li><strong>“Tunggu 3 hari” sebelum beli keinginan.</strong> Tiga dari lima barang keinginan bulan lalu batal dibeli — hemat Rp685.000.</li>
+          <li><strong>Sisa amplop langsung pindah.</strong> Sisa amplop dapur Rp412.000 bulan lalu masuk dana liburan, bukan mengendap di dompet.</li>
+        </ol>
+      </article>
+    </div>
+    <article class="card">
+      <h2>Belanja dapur mingguan — contoh daftar Rp580.000</h2>
+      <p class="muted">Daftar nyata minggu ke-2 November 2026. Harga pasar tradisional Jakarta, sudah termasuk ongkos.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Barang</th><th>Jumlah</th><th class="num">Harga</th></tr></thead>
+        <tbody>
+          <tr><td>Beras 10 kg</td><td>1 karung</td><td class="num">Rp128.000</td></tr>
+          <tr><td>Ayam potong 2 kg</td><td>2 kg</td><td class="num">Rp76.000</td></tr>
+          <tr><td>Telur ayam 1 kg</td><td>1 kg</td><td class="num">Rp28.000</td></tr>
+          <tr><td>Sayur &amp; buah campuran</td><td>1 minggu</td><td class="num">Rp142.000</td></tr>
+          <tr><td>Minyak goreng 2 L, gula, kopi</td><td>1 paket</td><td class="num">Rp96.000</td></tr>
+          <tr><td>Tempe, tahu, ikan</td><td>1 minggu</td><td class="num">Rp110.000</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>Rp580.000</strong></td></tr>
+        </tbody>
+      </table></div>
+    </article>
+    <article class="card">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      <details><summary>Dari mana angka-angka di situs ini?</summary><p>Semua angka adalah <strong>contoh keluarga fiktif</strong> (keluarga Wijaya, Jakarta, November 2026) yang dibuat agar alat-alat di situs ini terlihat bekerja dengan angka nyata. Ini bukan data statistik resmi dan bukan nasihat keuangan berlisensi. Ganti dengan angka keluargamu sendiri di halaman Catatan Kas dan Perencana.</p></details>
+      <details><summary>Apakah dataku tersimpan?</summary><p>Transaksi, centang tagihan, dan misi tantangan yang kamu ubah tersimpan di peramban perangkat ini saja (penyimpanan lokal). Tidak ada data yang dikirim ke mana pun — situs ini tidak memakai internet sama sekali.</p></details>
+      <details><summary>Kenapa 50/30/20, bukan 60/20/20?</summary><p>50/30/20 cocok untuk penghasilan menengah keluarga Wijaya. Kalau cicilan dan kebutuhan pokokmu sudah di atas 50%, pakai 60/20/20 dulu — yang penting tabungan 20% tetap jalan, walau dari angka kecil.</p></details>
+      <details><summary>Amplop apa yang paling sering jebol?</summary><p>Di keluarga Wijaya: amplop makan di luar. Solusinya bukan menambah jatah, melainkan memisahkan “makan keluarga akhir pekan” (Rp320.000) dari “jajan harian” supaya kebocorannya kelihatan.</p></details>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Lumbung Keluarga</strong> — situs anggaran rumah tangga contoh untuk keluarga Wijaya, Jakarta, November 2026. Semua angka adalah contoh fiktif yang realistis, bukan statistik resmi. Semua alat berfungsi penuh di perambanmu, tanpa internet, tanpa akun.</p>
+    <p class="muted small">Dibuat untuk bounty “Make the best household budget site” · Lisensi MIT · <a href="#/dashboard">Beranda</a> · <a href="#/tracker">Catatan Kas</a> · <a href="#/planner">Perencana</a> · <a href="#/goals">Target &amp; Amplop</a> · <a href="#/tips">Tips &amp; Tagihan</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="format.js"></script>
+<script src="store.js"></script>
+<script src="chart.js"></script>
+<script src="tracker.js"></script>
+<script src="planner.js"></script>
+<script src="goals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
